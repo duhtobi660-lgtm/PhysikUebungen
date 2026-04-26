@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physik Lernmodul</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f6f9;
+    color:#222;
+    text-align:center;
+    padding:30px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+.progress-box{
+    width:100%;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+
+.progress-bar{
+    height:18px;
+    width:12.5%;
+    background:#2d89ef;
+    transition:0.4s;
+}
+
+.status{
+    margin-bottom:20px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:18px;
+    box-shadow:0 8px 18px rgba(0,0,0,0.08);
+}
+
+iframe{
+    width:100%;
+    height:680px;
+    border:none;
+    border-radius:12px;
+    background:white;
+}
+
+.buttons{
+    margin-top:25px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+button{
+    padding:14px 28px;
+    font-size:17px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#2d89ef;
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1c6fd1;
+}
+
+button:disabled{
+    background:#999;
+    cursor:not-allowed;
+}
+
+.finish{
+    display:none;
+    background:white;
+    padding:40px;
+    border-radius:18px;
+    box-shadow:0 8px 18px rgba(0,0,0,0.08);
+}
+
+.finish h2{
+    margin-bottom:15px;
+    color:#2d89ef;
+}
+
+@media(max-width:768px){
+    iframe{
+        height:560px;
+    }
+
+    button{
+        width:100%;
+    }
+
+    .buttons{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Physik Lernstation: Zentripetalkraft</h1>
+
+<div id="mainContent">
+
+<div class="status" id="statusText">
+Aufgabe 1 von 8
+</div>
+
+<div class="progress-box">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="card">
+<iframe id="contentFrame" src="quiz1.html"></iframe>
+</div>
+
+<div class="buttons">
+<button onclick="zurueck()" id="backBtn">⬅ Zurück</button>
+<button onclick="weiter()" id="nextBtn">Weiter ➜</button>
+</div>
+
+</div>
+
+<div class="finish" id="finishScreen">
+<h2>Super gemacht! </h2>
+<p>Du hast alle 8 Aufgaben bearbeitet.</p>
+<br>
+<button onclick="neuStarten()">Nochmal starten</button>
+</div>
+
+</div>
+
+<script>
+const seiten = [
+    "WiedKV.html",
+    "UPetalFugal.html",
+    "HGeschw.html",
+    "HPetal.html",
+    "HZentri.html",
+    "HBew.html",
+    "SCSet.html",
+    "FH.html"
+];
+
+let aktuell = 0;
+
+function ladeSeite(){
+    document.getElementById("contentFrame").src = seiten[aktuell];
+
+    let nummer = aktuell + 1;
+    let gesamt = seiten.length;
+
+    document.getElementById("statusText").innerText =
+        "Aufgabe " + nummer + " von " + gesamt;
+
+    let prozent = (nummer / gesamt) * 100;
+    document.getElementById("progressBar").style.width =
+        prozent + "%";
+
+    document.getElementById("backBtn").disabled =
+        aktuell === 0;
+
+    if(aktuell === gesamt - 1){
+        document.getElementById("nextBtn").innerText =
+            "Fertig ✓";
+    }else{
+        document.getElementById("nextBtn").innerText =
+            "Weiter ➜";
+    }
+}
+
+function weiter(){
+    if(aktuell < seiten.length - 1){
+        aktuell++;
+        ladeSeite();
+    }else{
+        document.getElementById("mainContent").style.display = "none";
+        document.getElementById("finishScreen").style.display = "block";
+    }
+}
+
+function zurueck(){
+    if(aktuell > 0){
+        aktuell--;
+        ladeSeite();
+    }
+}
+
+function neuStarten(){
+    aktuell = 0;
+    document.getElementById("mainContent").style.display = "block";
+    document.getElementById("finishScreen").style.display = "none";
+    ladeSeite();
+}
+
+ladeSeite();
+</script>
+
+</body>
+</html>
