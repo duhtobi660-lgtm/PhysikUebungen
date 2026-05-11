@@ -1,0 +1,1 @@
+Einfach index Datei öffnen
